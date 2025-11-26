@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClimaScope - Análisis Climático Bivariado</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-blue-600 via-blue-500 to-cyan-400">
+    <header class="px-6 py-4 flex items-center justify-between bg-white/10 backdrop-blur-sm">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center">
+                <div class="w-5 h-5 text-white">☀️</div>
+            </div>
+            <span class="text-white font-bold text-xl">ClimaScope.</span>
+        </div>
+        <div class="flex items-center gap-4">
+            <button id="visorBtn" class="text-white/80 hover:text-white">⚙️ Visor</button>
+            <button id="fullscreenBtn" class="text-white/80 hover:text-white">⛶</button>
+        </div>
+    </header>
+
+    <section class="px-6 py-16 max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 mb-6">
+                    <span class="text-white/90 text-sm">🌍 658 COORDENADAS ANALIZADAS</span>
+                </div>
+
+                <h1 class="text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight">
+                    Análisis Climático
+                </h1>
+                <h2 class="text-5xl lg:text-6xl font-bold text-cyan-200 mb-6 leading-tight">
+                    Bivariado para Colombia
+                </h2>
+
+                <p class="text-white/90 text-lg mb-8 max-w-xl">
+                    Explore las correlaciones espaciales entre temperatura y precipitación utilizando datos históricos
+                    de CHELSA y modelos estadísticos avanzados.
+                </p>
+
+                <div class="flex gap-4">
+                    <button id="startAnalysisBtn"
+                        class="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold flex items-center gap-2 hover:bg-blue-50 transition">
+                        <span>▶</span>
+                        Iniciar Análisis
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative">
+                <div class="relative">
+                    <div
+                        class="w-full h-96 bg-gradient-to-br from-cyan-400/30 to-blue-500/30 rounded-3xl border-2 border-white/30 backdrop-blur-sm p-8">
+
+                        <svg viewBox="0 0 200 400" class="w-full h-full">
+                            <image href="intro.png" x="0" y="0" width="250" height="400"
+                                preserveAspectRatio="xMidYMid meet" />
+                        </svg>
+
+                    </div>
+
+                    <div class="absolute top-8 right-0 bg-white rounded-xl shadow-xl p-4 w-56">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center">
+                                <span class="text-xl">☀️</span>
+                            </div>
+                            <span class="text-gray-600 text-sm font-medium">TEMPERATURA</span>
+                        </div>
+                        <div class="text-2xl font-bold text-gray-800">24.5°C Avg</div>
+                        <div class="mt-3 h-2 bg-gradient-to-r from-orange-400 to-red-500 rounded-full"></div>
+                    </div>
+
+                    <div class="absolute bottom-8 left-0 bg-white rounded-xl shadow-xl p-4 w-56">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <span class="text-xl">💧</span>
+                            </div>
+                            <span class="text-gray-600 text-sm font-medium">PRECIPITACIÓN</span>
+                        </div>
+                        <div class="text-2xl font-bold text-gray-800">1,240 mm</div>
+                        <div class="mt-3 flex items-end gap-1 h-12" id="precipitation-bars"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="relative h-24">
+        <svg class="absolute bottom-0 w-full" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 0C240 40 480 80 720 80C960 80 1200 40 1440 0V120H0V0Z" fill="white" opacity="0.3" />
+            <path d="M0 20C240 60 480 100 720 100C960 100 1200 60 1440 20V120H0V20Z" fill="white" opacity="0.5" />
+            <path d="M0 40C240 80 480 120 720 120C960 120 1200 80 1440 40V120H0V40Z" fill="white" />
+        </svg>
+    </div>
+
+    <section class="bg-white py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <div class="flex items-center justify-center gap-2 text-blue-600 mb-4">
+                    <span>💾</span>
+                    <span class="font-semibold">METODOLOGÍA</span>
+                </div>
+                <h2 class="text-4xl font-bold text-gray-900">Enfoque Geoespacial</h2>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+                    Nuestro proceso integra múltiples fuentes de datos y técnicas de análisis espacial para generar
+                    visualizaciones precisas.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-gray-50 rounded-2xl p-8 text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-3xl">🗺️</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Análisis Bivariado</h3>
+                    <p class="text-gray-600">
+                        Correlación espacial cruzada entre variables climáticas para identificar patrones regionales
+                        únicos.
+                    </p>
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl p-8 text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-purple-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-3xl">💾</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Datos Base (CHELSA)</h3>
+                    <p class="text-gray-600">
+                        Utilizamos registros históricos de alta resolución (1km²) de temperatura y precipitación.
+                    </p>
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl p-8 text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-cyan-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-3xl">⊞</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Clasificación Fisher</h3>
+                    <p class="text-gray-600">
+                        Segmentación estadística 3x3 (Fisher-Jenks) para categorizar la relación entre variables en 9
+                        clases distintas.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center">
+                                <span class="text-white text-lg">▶</span>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900">Visualizador Interactivo</h3>
+                                <p class="text-gray-600 text-sm">Generación de mapas en tiempo real</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex items-center gap-2">
+                            <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <span class="text-sm text-gray-600">API Online</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                            <span class="text-sm text-gray-600">Cache Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-6">
+                    <div id="controlPanel">
+                        <label class="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-3">
+                            🌍 SELECCIONAR REGIÓN
+                        </label>
+                        <div class="relative">
+                            <select id="regionSelect"
+                                class="w-full bg-white border border-gray-300 rounded-lg px-4 py-3 appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="Colombia">Colombia (Vista Nacional)</option>
+                                <option value="Amazonas">Amazonas</option>
+                                <option value="Antioquia">Antioquia</option>
+                                <option value="Arauca">Arauca</option>
+                                <option value="Bogota">Bogotá</option>
+                                <option value="Bolivar">Bolívar</option>
+                                <option value="Boyaca">Boyacá</option>
+                                <option value="Caldas">Caldas</option>
+                                <option value="Caqueta">Caquetá</option>
+                                <option value="Casanare">Casanare</option>
+                                <option value="Cauca">Cauca</option>
+                                <option value="Cesar">Cesar</option>
+                                <option value="Choco">Chocó</option>
+                                <option value="Cordoba">Córdoba</option>
+                                <option value="Cundinamarca">Cundinamarca</option>
+                                <option value="Guainia">Guainía</option>
+                                <option value="Guaviare">Guaviare</option>
+                                <option value="Huila">Huila</option>
+                                <option value="La_Guajira">La Guajira</option>
+                                <option value="Magdalena">Magdalena</option>
+                                <option value="Meta">Meta</option>
+                                <option value="Narino">Nariño</option>
+                                <option value="Norte_de_Santander">Norte de Santander</option>
+                                <option value="Putumayo">Putumayo</option>
+                                <option value="Quindio">Quindío</option>
+                                <option value="Risaralda">Risaralda</option>
+                                <option value="San_Andres_y_Providencia">San Andrés y Providencia</option>
+                                <option value="Santander">Santander</option>
+                                <option value="Sucre">Sucre</option>
+                                <option value="Tolima">Tolima</option>
+                                <option value="Valle_del_Cauca">Valle del Cauca</option>
+                                <option value="Vaupes">Vaupés</option>
+                                <option value="Vichada">Vichada</option>
+                            </select>
+                            <span
+                                class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">▼</span>
+                        </div>
+
+                        <div class="mt-4">
+                            <label class="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-3">
+                                🔍 FILTROS ACTIVOS
+                            </label>
+                            <div class="flex items-center gap-2">
+                                <span id="activeFilter"
+                                    class="bg-white border border-gray-300 rounded-full px-4 py-2 text-sm">
+                                    Colombia (Vista Nacional)
+                                </span>
+                                <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                            </div>
+                        </div>
+
+                        <button id="visualizeBtn"
+                            class="mt-6 w-full bg-gray-900 text-white px-6 py-3 rounded-lg font-semibold flex items-center justify-center gap-2 hover:bg-gray-800 transition disabled:opacity-50">
+                            <span>▶</span>
+                            <span id="btnText">Visualizar Mapa</span>
+                        </button>
+
+                        <div class="mt-4 bg-blue-50 border border-blue-200 rounded-lg p-3">
+                            <div class="text-xs font-mono text-blue-800" id="consolePreview">
+                                R: Colombia (Vista Nacional)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative min-h-[700px]">
+
+                        <div id="placeholder"
+                            class="absolute inset-0 bg-gray-100 rounded-xl h-full flex items-center justify-center">
+                            <div class="text-center">
+                                <div
+                                    class="w-24 h-24 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <span class="text-5xl">🗺️</span>
+                                </div>
+                                <p class="text-gray-500 italic">Selecciona una región para iniciar la visualización</p>
+                            </div>
+                        </div>
+
+                        <div id="loadingPanel" class="absolute inset-0 bg-gray-900 rounded-xl p-6 h-full hidden">
+                            <div class="text-xs font-mono text-white mb-2 font-semibold">$ R Console Output</div>
+                            <div id="logs" class="space-y-2 mb-4 max-h-60 overflow-y-auto">
+                            </div>
+                            <div class="mt-4">
+                                <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+                                    <div id="progressBar"
+                                        class="h-full bg-green-500 transition-all duration-300 ease-out"
+                                        style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="resultPanel"
+                            class="absolute inset-0 bg-white rounded-xl p-6 shadow-lg h-full hidden flex flex-col">
+
+                            <div class="flex-grow flex items-center justify-center overflow-hidden w-full max-h-[80%]">
+                                <img id="mapImage" src="" alt="Mapa Climático Bivariado"
+                                    class="max-w-full max-h-full object-contain rounded-lg shadow-md">
+                            </div>
+
+                            <div class="mt-4 flex flex-col items-center flex-shrink-0">
+                                <div id="mapCaption" class="text-center text-sm text-gray-600 mb-3">
+                                    Mapa bivariado de Colombia (Vista Nacional)
+                                </div>
+
+                                <a id="downloadMapBtn" href="#" download="ClimaScope_Colombia.png"
+                                    class="bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold flex items-center gap-2 hover:bg-blue-700 transition">
+                                    <span>⬇</span>
+                                    Descargar Mapa
+                                </a>
+                            </div>
+                        </div>
+
+                        <div id="codePanel"
+                            class="absolute inset-0 bg-gray-900 rounded-xl p-6 h-full hidden overflow-auto">
+                            <div class="text-sm font-mono text-cyan-400 mb-4 font-semibold">$ R Script: Bi-Variate
+                                Climate Mapping (CHELSA)</div>
+
+                            <pre
+                                class="text-xs text-white font-mono leading-relaxed bg-gray-800 p-4 rounded-lg overflow-x-auto whitespace-pre-wrap">
+<code class="language-r"># Dependencias
+library(tidyverse)
+library(terra)
+library(biscale)
+library(sf)
+
+# 1. Cargar y Procesar datos CHELSA
+# BIO1 (Temperatura Media Anual) y BIO12 (Precipitación Anual)
+t_mean <- terra::rast("CHELSA_bio10_01.tif")
+p_annual <- terra::rast("CHELSA_bio10_12.tif") / 30 # Promedio anual
+
+# 2. Definir Polígono de Interés (COL)
+col_boundary <- sf::st_read("COL_boundary.shp")
+
+# 3. Recorte, Máscara y Reproyección
+t_crop <- terra::crop(t_mean, col_boundary) |> terra::mask(col_boundary)
+p_crop <- terra::crop(p_annual, col_boundary) |> terra::mask(col_boundary)
+
+# 4. Crear DataFrame para Clasificación Bivariada
+data_bivar <- as.data.frame(c(t_crop, p_crop), xy = TRUE, na.rm = TRUE) |>
+  rename(temp = CHELSA_bio10_01, precip = CHELSA_bio10_12) |>
+  # Usando el estilo "fisher" como en tu script
+  biscale::bi_class(x = temp, y = precip, style = "fisher", dim = 3) 
+
+# 5. Mapeo con ggplot2 y biscale
+map_plot <- ggplot(data_bivar) +
+  geom_raster(aes(x = x, y = y, fill = bi_class), show.legend = FALSE) +
+  biscale::bi_scale_fill(pal = "DkBlue", dim = 3, flip_axes = TRUE) +
+  labs(title = "Análisis Bivariado T/P (CHELSA)",
+       caption = "Fuente: CHELSA (1981-2010)") +
+  theme_minimal()
+
+# 6. Exportar resultado final
+ggsave(file="img/mapa_final.png", plot = map_plot, dpi = 600)
+</code>
+                            </pre>
+
+                            <button id="closeCodePanelBtn"
+                                class="mt-6 w-full bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold flex items-center justify-center gap-2 hover:bg-blue-700 transition">
+                                <span>⬅</span>
+                                Volver al Visualizador
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
